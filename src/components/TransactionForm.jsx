@@ -1,26 +1,35 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function TransactionForm({ onAdd }) {
+function TransactionForm({ onAdd, editingTransaction, onCancel }) {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("income");
   const [category, setCategory] = useState("Other");
 
+  useEffect(() => {
+    if (editingTransaction) {
+      setTitle(editingTransaction.title);
+      setAmount(String(editingTransaction.amount));
+      setType(editingTransaction.type);
+      setCategory(editingTransaction.category);
+    }
+  }, [editingTransaction]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!title.trim() || Number(amount) <= 0) {
-      alert("Please enter valid transaction details");
+    if (!title.trim() || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+      alert("Please enter a valid name and amount.");
       return;
     }
 
     onAdd({
-      title,
+      title: title.trim(),
       amount: Number(amount),
       type,
       category,
-      date: new Date().toLocaleDateString(),
+      date: editingTransaction?.date || new Date().toLocaleDateString(),
     });
 
     setTitle("");
@@ -29,9 +38,17 @@ function TransactionForm({ onAdd }) {
     setCategory("Other");
   };
 
+  const handleCancel = () => {
+    setTitle("");
+    setAmount("");
+    setType("income");
+    setCategory("Other");
+    onCancel();
+  };
+
   return (
     <div className="panel">
-      <h2>Add Transaction</h2>
+      <h2>{editingTransaction ? "Edit Transaction" : "Add Transaction"}</h2>
 
       <form onSubmit={handleSubmit}>
         <label>Transaction Name</label>
@@ -40,6 +57,7 @@ function TransactionForm({ onAdd }) {
           placeholder="Enter transaction name"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          maxLength={60}
           required
         />
 
@@ -74,7 +92,15 @@ function TransactionForm({ onAdd }) {
           <option>Bills</option>
         </select>
 
-        <button type="submit">Add Transaction</button>
+        <button type="submit">
+          {editingTransaction ? "Update Transaction" : "Add Transaction"}
+        </button>
+
+        {editingTransaction && (
+          <button type="button" onClick={handleCancel}>
+            Cancel Edit
+          </button>
+        )}
       </form>
     </div>
   );

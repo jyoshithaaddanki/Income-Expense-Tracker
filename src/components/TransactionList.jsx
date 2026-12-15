@@ -1,14 +1,59 @@
 
-import { Trash2 } from "lucide-react";
+import { Trash2, Pencil, Search } from "lucide-react";
 
-function TransactionList({ transactions, onDelete }) {
+function TransactionList({
+  transactions,
+  onDelete,
+  onEdit,
+  search,
+  setSearch,
+  filterType,
+  setFilterType,
+  filterCategory,
+  setFilterCategory,
+}) {
   return (
     <div className="panel transaction-panel">
       <h2>Transaction History</h2>
 
+      <div className="filter-controls">
+        <div className="search-box">
+          <Search size={18} />
+          <input
+            type="text"
+            placeholder="Search transactions..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <select
+          value={filterType}
+          onChange={(e) => setFilterType(e.target.value)}
+        >
+          <option value="all">All Types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <select
+          value={filterCategory}
+          onChange={(e) => setFilterCategory(e.target.value)}
+        >
+          <option value="all">All Categories</option>
+          <option value="Salary">Salary</option>
+          <option value="Food">Food</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Travel">Travel</option>
+          <option value="Education">Education</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
       {transactions.length === 0 ? (
         <p className="empty-message">
-          No transactions yet. Add your first transaction!
+          No matching transactions found.
         </p>
       ) : (
         <div className="table-container">
@@ -20,7 +65,7 @@ function TransactionList({ transactions, onDelete }) {
                 <th>Date</th>
                 <th>Type</th>
                 <th>Amount</th>
-                <th>Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
 
@@ -36,13 +81,23 @@ function TransactionList({ transactions, onDelete }) {
                     {Number(item.amount).toLocaleString("en-IN")}
                   </td>
                   <td>
-                    <button
-                      className="delete-btn"
-                      onClick={() => onDelete(item.id)}
-                      aria-label={`Delete ${item.title}`}
-                    >
-                      <Trash2 size={18} />
-                    </button>
+                    <div className="action-buttons">
+                      <button
+                        className="edit-btn"
+                        onClick={() => onEdit(item)}
+                        aria-label={`Edit ${item.title}`}
+                      >
+                        <Pencil size={17} />
+                      </button>
+
+                      <button
+                        className="delete-btn"
+                        onClick={() => onDelete(item.id)}
+                        aria-label={`Delete ${item.title}`}
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
