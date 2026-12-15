@@ -1,39 +1,117 @@
-# Income & Expense Tracker
+# 💰 Income Expense Tracker
 
-## About the Project
-The Income & Expense Tracker is a simple and responsive web application that helps users manage their personal finances. Users can add income and expenses, track their balance, and view transaction history.
+A modern and responsive **Income Expense Tracker** built using React.js. This application helps users manage their personal finances by tracking income, expenses, and available balance in one place.
 
-## Features
-- Add income and expenses
-- View total income, expenses, and balance
-- Delete transactions
-- Search transactions
-- Filter by type and category
-- Save transactions using LocalStorage
-- Dark mode
-- Export transactions as CSV
-- Responsive design
+## 🚀 Features
 
-## Technologies Used
-- HTML5
-- CSS3
-- JavaScript
-- Browser LocalStorage
+- 📊 Dashboard with financial summary
+- 💵 Add income and expense transactions
+- 💰 Automatically calculate total income, expenses, and balance
+- 📋 View transaction history
+- 🗑️ Delete transactions
+- 📈 Interactive income and expense pie chart
+- 🏷️ Transaction categories
+- 💾 Local Storage for saving transaction data
+- 📱 Responsive user interface
+- ⚡ Dynamic updates using React Hooks
 
-## How to Run
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Open `index.html` using Live Server.
-4. Start managing your transactions.
+## 🛠️ Technologies Used
 
-## Project Structure
-- `index.html` – Application structure
-- `style.css` – Styling and responsive design
-- `script.js` – Application functionality
-- `README.md` – Project documentation
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend library |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript ES6 | Application functionality |
+| React Hooks | State and lifecycle management |
+| Recharts | Data visualization |
+| Lucide React | Icons |
+| Local Storage | Data persistence |
+| Vite | Development and build tool |
 
-## AI Usage Note
-AI tools were used for learning, guidance, debugging, and improving the project. The application was tested by the developer.
+## 📂 Project Structure
 
-## Author
-Developed as part of the SheBuilds Milestone Projects.
+```text
+Income-Expense-Tracker/
+│
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── SummaryCards.jsx
+│   │   ├── TransactionForm.jsx
+│   │   ├── TransactionList.jsx
+│   │   └── ExpenseChart.jsx
+│   │
+│   ├── pages/
+│   │   └── Dashboard.jsx
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/jyoshithaaddanki/Income-Expense-Tracker.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd Income-Expense-Tracker
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+**5. Open in browser**
+
+```text
+http://localhost:5173/
+```
+
+## 📊 Application Modules
+
+- Dashboard
+- Income Management
+- Expense Management
+- Transaction History
+- Financial Overview Chart
+
+## 🎯 Learning Outcomes
+
+- Understanding React component architecture
+- Using useState and useEffect Hooks
+- Managing application state
+- Working with Local Storage
+- Creating responsive user interfaces
+- Displaying financial data using charts
+
+## 👩‍💻 Author
+
+**Jyoshitha**
+
+GitHub: [jyoshithaaddanki](https://github.com/jyoshithaaddanki)
+
+## 📜 License
+
+This project is licensed under the MIT License.
